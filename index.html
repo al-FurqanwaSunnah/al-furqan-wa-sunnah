@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Al Furqan wa Sunnah — bibliothèque audio. Cours, rappels et conférences.">
+  <title>Al Furqan wa Sunnah — Audio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="Accueil Al Furqan wa Sunnah">
+      <img src="logo.png" alt="Logo Al Furqan wa Sunnah">
+      <span><b>AL FURQAN</b><small>WA SUNNAH</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+    <nav id="mainNav">
+      <a href="#accueil" class="nav-link active">Accueil</a>
+      <a href="#bibliotheque" class="nav-link">Bibliothèque</a>
+      <a href="#favoris" class="nav-link">Favoris <span id="favCount">0</span></a>
+      <button class="nav-admin" id="openAdmin">＋ Ajouter un audio</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow">BIBLIOTHÈQUE AUDIO</p>
+        <h1>La science bénéfique,<br><em>à portée d'écoute.</em></h1>
+        <p class="hero-desc">Retrouve ici les cours, rappels et conférences d'Al Furqan wa Sunnah.</p>
+        <a class="gold-btn" href="#bibliotheque">Explorer les audios <span>→</span></a>
+      </div>
+      <div class="hero-logo"><div class="logo-glow"></div><img src="logo.png" alt="Al Furqan wa Sunnah"></div>
+      <div class="hero-bottom"><span>ÉCOUTER · APPRENDRE · PROFITER</span><span class="gold-line"></span><span>AL FURQAN WA SUNNAH</span></div>
+    </section>
+
+    <section class="content-section" id="bibliotheque">
+      <div class="section-heading">
+        <div><p class="eyebrow">À TON RYTHME</p><h2>La bibliothèque <em>audio</em></h2></div>
+        <span class="audio-total" id="audioTotal">0 audio</span>
+      </div>
+      <div class="tools-row">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Rechercher un titre, un enseignant…" aria-label="Rechercher"></label>
+        <select id="categoryFilter" aria-label="Filtrer par catégorie"><option value="Toutes">Toutes les catégories</option></select>
+      </div>
+      <div class="category-chips" id="categoryChips"></div>
+      <div class="audio-grid" id="audioGrid"></div>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">♫</div><h3>Ta bibliothèque commence ici</h3>
+        <p>Aucun audio n'a encore été ajouté. Tu peux importer tes premiers fichiers depuis le bouton ci-dessous.</p>
+        <button class="gold-btn" id="emptyAdd">＋ Ajouter mon premier audio</button>
+      </div>
+    </section>
+
+    <section class="content-section favorites-section" id="favoris">
+      <div class="section-heading"><div><p class="eyebrow">À RETROUVER FACILEMENT</p><h2>Mes <em>favoris</em></h2></div></div>
+      <div id="favoritesList" class="favorites-list"><p class="muted">Tes audios favoris apparaîtront ici.</p></div>
+    </section>
+  </main>
+
+  <footer><img src="logo.png" alt=""><div><b>AL FURQAN WA SUNNAH</b><small>Bibliothèque audio</small></div><span>© <span id="year"></span> — Tous droits réservés</span></footer>
+
+  <section class="player" id="player" aria-label="Lecteur audio" hidden>
+    <div class="player-info"><div class="player-art">♫</div><div><b id="playerTitle">Aucun audio</b><small id="playerTeacher">—</small></div></div>
+    <div class="player-controls"><div class="control-buttons"><button id="backBtn" title="Reculer de 15 secondes">↶ 15</button><button class="play-btn" id="playBtn" title="Lecture / pause">▶</button><button id="forwardBtn" title="Avancer de 15 secondes">15 ↷</button></div><div class="timeline"><span id="currentTime">0:00</span><input type="range" id="seekBar" min="0" max="100" value="0"><span id="duration">0:00</span></div></div>
+    <div class="player-extra"><span id="playingLabel">EN COURS D'ÉCOUTE</span><button id="closePlayer" title="Fermer le lecteur">✕</button></div>
+    <audio id="audioElement" preload="metadata"></audio>
+  </section>
+
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <button class="modal-close" id="closeAdmin" aria-label="Fermer">✕</button>
+      <p class="eyebrow">ENRICHIR LA BIBLIOTHÈQUE</p><h2 id="adminTitle">Ajouter un <em>audio</em></h2>
+      <p class="modal-intro">Sélectionne un fichier audio depuis ton appareil et renseigne ses informations.</p>
+      <form id="audioForm">
+        <label class="upload-zone" for="audioFile"><span class="upload-symbol">⇧</span><b id="fileLabel">Choisir un fichier audio</b><small>MP3, M4A, WAV, OGG ou autre format audio pris en charge</small><input type="file" id="audioFile" accept="audio/*" required></label>
+        <label>Titre de l'audio<input id="audioTitle" type="text" placeholder="Ex. : Les conditions de la prière" required maxlength="120"></label>
+        <div class="form-row"><label>Enseignant<input id="audioTeacher" type="text" placeholder="Nom de l'enseignant" maxlength="80"></label><label>Catégorie<select id="audioCategory"><option>Cours</option><option>Rappels</option><option>Conférences</option><option>Questions / réponses</option><option>Coran</option><option>Autres</option></select></label></div>
+        <label>Description (facultatif)<textarea id="audioDescription" rows="3" placeholder="Quelques mots sur cet audio…" maxlength="300"></textarea></label>
+        <p class="storage-note">ⓘ Les fichiers ajoutés ici sont enregistrés dans le navigateur de cet appareil. Pour les rendre accessibles à tous les visiteurs, consulte le fichier LISEZ-MOI fourni avec l'application.</p>
+        <button class="gold-btn submit-btn" type="submit">Ajouter à ma bibliothèque <span>→</span></button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </section>
+  </div>
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

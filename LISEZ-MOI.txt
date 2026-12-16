@@ -1,0 +1,42 @@
+AL FURQAN WA SUNNAH — APPLICATION AUDIO
+=======================================
+
+1) TESTER L'APPLICATION
+Ouvre index.html dans un navigateur récent. Pour installer l'application comme une PWA,
+il faut la publier en HTTPS (GitHub Pages, Netlify ou Cloudflare Pages, qui proposent
+une offre gratuite) puis utiliser « Ajouter à l'écran d'accueil » depuis le téléphone.
+
+2) AJOUTER UN AUDIO POUR TON APPAREIL
+Dans l'application, clique sur « Ajouter un audio », sélectionne ton fichier et complète
+les informations. Il sera enregistré dans le navigateur de cet appareil (IndexedDB).
+Ces ajouts locaux ne sont pas automatiquement partagés avec les autres visiteurs.
+Ne vide pas les données du navigateur si tu souhaites les conserver.
+
+3) PUBLIER UN AUDIO POUR TOUS LES VISITEURS
+- Dépose le fichier audio dans le dossier audio/ (ex. audio/cours-tawhid.mp3).
+- Ouvre catalog.js et ajoute un objet dans le tableau window.PUBLIC_AUDIO_CATALOG.
+Exemple :
+window.PUBLIC_AUDIO_CATALOG = [
+  {
+    id: 'cours-001',
+    title: 'Introduction au Tawhid',
+    teacher: 'Nom de l’enseignant',
+    category: 'Cours',
+    description: 'Présentation du cours.',
+    src: 'audio/cours-tawhid.mp3'
+  }
+];
+- Enregistre et republie le dossier complet sur ton hébergement.
+Les fichiers audio publiés seront alors accessibles à tous les utilisateurs.
+
+4) HÉBERGEMENT GRATUIT
+Tu peux publier le dossier sur GitHub Pages (dépôt public + Settings > Pages), Netlify
+ou Cloudflare Pages. Le code de cette application ne demande ni abonnement ni serveur.
+Attention : les plateformes gratuites ont des limites de stockage et de bande passante.
+Les fichiers audio volumineux peuvent dépasser leurs limites. Vérifie leurs conditions avant
+publication et n'ajoute que des contenus dont tu as les droits de diffusion.
+
+5) IMPORTANT
+- Le bouton d'ajout intégré stocke les fichiers sur l'appareil utilisé, pas sur un serveur.
+- Pour partager les audios avec tout le monde, utilise la méthode du point 3.
+- Aucun compte utilisateur ni mot de passe n'est configuré dans cette première version.
