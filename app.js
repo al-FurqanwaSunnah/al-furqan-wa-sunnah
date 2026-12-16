@@ -25,11 +25,39 @@
     renderCategories(list); renderFavorites(); $('favCount').textContent=favorites.size;
   }
   function renderCategories(list){
-    const cats=['Toutes',...new Set(list.map(x=>x.category||'Autres'))]; const select=$('categoryFilter'); const old=select.value;
-    select.innerHTML=cats.map(c=>`<option value="${esc(c)}">${c==='Toutes'?'Toutes les catégories':esc(c)}</option>`).join(''); select.value=cats.includes(old)?old:'Toutes';
-    $('categoryChips').innerHTML=cats.map(c=>`<button class="chip ${select.value===c?'selected':''}" data-category="${esc(c)}">${esc(c)}</button>`).join('');
-  }
-  function renderFavorites(){const fav=allRecords().filter(x=>favorites.has(x.id));$('favoritesList').innerHTML=fav.length?fav.map(x=>`<div class="favorite-row"><div><b>${esc(x.title)}</b><small>${esc(x.teacher||'')} · ${esc(x.category||'Autres')}</small></div><button data-play="${esc(x.id)}">▶ Écouter</button></div>`).join(''):'<p class="muted">Tes audios favoris apparaîtront ici.</p>';}
+    const cats = [
+      'Toutes',
+      'Hadith Kiboushi',
+      'Hadith Shimaore',
+      'Tafsir Kiboushi',
+      'Tafsir Shimaore',
+      'Adhkar Kiboushi',
+      'Adhkar Shimaore',
+      'Fiqh Kiboushi',
+      'Fiqh Shimaore',
+      'Nassuha Kiboushi',
+      'Nassuha Shimaore',
+      'Adab Kiboushi',
+      'Adab Shimaore',
+      'Les 40 Hadith de Nawawi',
+      'Tajwid'
+    ];
+
+    const select = $('categoryFilter');
+    const old = select.value;
+
+    select.innerHTML = cats.map(c =>
+      `<option value="${esc(c)}">${c === 'Toutes' ? 'Toutes les catégories' : esc(c)}</option>`
+    ).join('');
+
+    select.value = cats.includes(old) ? old : 'Toutes';
+
+    $('categoryChips').innerHTML = cats.map(c =>
+      `<button class="chip ${select.value === c ? 'selected' : ''}" data-category="${esc(c)}">${esc(c)}</button>`
+    ).join('');
+}
+
+function renderFavorites(){const fav=allRecords().filter(x=>favorites.has(x.id));$('favoritesList').innerHTML=fav.length?fav.map(x=>`<div class="favorite-row"><div><b>${esc(x.title)}</b><small>${esc(x.teacher||'')} · ${esc(x.category||'Autres')}</small></div><button data-play="${esc(x.id)}">▶ Écouter</button></div>`).join(''):'<p class="muted">Tes audios favoris apparaîtront ici.</p>';}
   function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function playById(id){const item=allRecords().find(x=>x.id===id);if(!item)return;currentId=id;audio.src=item.sourceType==='local'?URL.createObjectURL(item.file):item.src;$('playerTitle').textContent=item.title;$('playerTeacher').textContent=item.teacher||'Al Furqan wa Sunnah';$('player').hidden=false;audio.play().then(updatePlayButton).catch(()=>{$('playingLabel').textContent='PRÊT À ÊTRE ÉCOUTÉ'});}
   function updatePlayButton(){$('playBtn').textContent=audio.paused?'▶':'Ⅱ';$('playingLabel').textContent=audio.paused?'EN PAUSE':'EN COURS D’ÉCOUTE';}
