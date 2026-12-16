@@ -6,11 +6,5 @@
 */
 window.PUBLIC_AUDIO_CATALOG = [
   {
-    id: "tafsir-al-fatiha-kiboushi",
-    title: "Mouqadima Sourate Al Fatiha",
-    teacher: "Kiboushi",
-    category: "Tafsir",
-    description: "Introduction à l'explication de la sourate Al-Fatiha.",
-    src: "audio/Mouqadima Sourate Al Fatiha Kiboushi.mp3"
   }
 ];
