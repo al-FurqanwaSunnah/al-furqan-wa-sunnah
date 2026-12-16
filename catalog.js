@@ -11,7 +11,7 @@ window.PUBLIC_AUDIO_CATALOG = [window.PUBLIC_AUDIO_CATALOG = [window.PUBLIC_AUDI
     teacher: "Oustadh Kaila",
     category: "Tafsir",
     description: "Introduction à l'explication de la sourate Al-Fatiha.",
-    src: "audio/Mouqadima Sourate Al Fatiha Kiboushi.mp3"
+    src:"Mouqadima Sourate Al Fatiha Kiboushi.mp3"
   }
 ];
   {
