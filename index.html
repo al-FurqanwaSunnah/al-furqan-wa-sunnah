@@ -16,12 +16,10 @@
       <img src="logo.png" alt="Logo Al Furqan wa Sunnah">
       <span><b>AL FURQAN</b><small>WA SUNNAH</small></span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
     <nav id="mainNav">
       <a href="#accueil" class="nav-link active">Accueil</a>
       <a href="#bibliotheque" class="nav-link">Bibliothèque</a>
       <a href="#favoris" class="nav-link">Favoris <span id="favCount">0</span></a>
-      <button class="nav-admin" id="openAdmin">＋ Ajouter un audio</button>
     </nav>
   </header>
 
@@ -50,8 +48,7 @@
       <div class="audio-grid" id="audioGrid"></div>
       <div class="empty-state" id="emptyState">
         <div class="empty-icon">♫</div><h3>Ta bibliothèque commence ici</h3>
-        <p>Aucun audio n'a encore été ajouté. Tu peux importer tes premiers fichiers depuis le bouton ci-dessous.</p>
-        <button class="gold-btn" id="emptyAdd">＋ Ajouter mon premier audio</button>
+        <p>Aucun audio ne correspond à ta recherche.</p>
       </div>
     </section>
 
@@ -69,38 +66,6 @@
     <div class="player-extra"><span id="playingLabel">EN COURS D'ÉCOUTE</span><button id="closePlayer" title="Fermer le lecteur">✕</button></div>
     <audio id="audioElement" preload="metadata"></audio>
   </section>
-
-  <div class="modal-backdrop" id="adminModal" hidden>
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-      <button class="modal-close" id="closeAdmin" aria-label="Fermer">✕</button>
-      <p class="eyebrow">ENRICHIR LA BIBLIOTHÈQUE</p><h2 id="adminTitle">Ajouter un <em>audio</em></h2>
-      <p class="modal-intro">Sélectionne un fichier audio depuis ton appareil et renseigne ses informations.</p>
-      <form id="audioForm">
-        <label class="upload-zone" for="audioFile"><span class="upload-symbol">⇧</span><b id="fileLabel">Choisir un fichier audio</b><small>MP3, M4A, WAV, OGG ou autre format audio pris en charge</small><input type="file" id="audioFile" accept="audio/*" required></label>
-        <label>Titre de l'audio<input id="audioTitle" type="text" placeholder="Ex. : Les conditions de la prière" required maxlength="120"></label>
-        <select id="audioCategory">
-  <option>Hadith Kiboushi</option>
-  <option>Hadith Shimaore</option>
-  <option>Tafsir Kiboushi</option>
-  <option>Tafsir Shimaore</option>
-  <option>Adhkar Kiboushi</option>
-  <option>Adhkar Shimaore</option>
-  <option>Fiqh Kiboushi</option>
-  <option>Fiqh Shimaore</option>
-  <option>Nassuha Kiboushi</option>
-  <option>Nassuha Shimaore</option>
-  <option>Adab Kiboushi</option>
-  <option>Adab Shimaore</option>
-  <option>Les 40 Hadith de Nawawi</option>
-  <option>Tajwid</option>
-</select>
-        <label>Description (facultatif)<textarea id="audioDescription" rows="3" placeholder="Quelques mots sur cet audio…" maxlength="300"></textarea></label>
-        <p class="storage-note">ⓘ Les fichiers ajoutés ici sont enregistrés dans le navigateur de cet appareil. Pour les rendre accessibles à tous les visiteurs, consulte le fichier LISEZ-MOI fourni avec l'application.</p>
-        <button class="gold-btn submit-btn" type="submit">Ajouter à ma bibliothèque <span>→</span></button>
-        <p class="form-message" id="formMessage" role="status"></p>
-      </form>
-    </section>
-  </div>
   <script src="catalog.js"></script>
   <script src="app.js"></script>
 </body>
