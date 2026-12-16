@@ -1,3 +1,4 @@
+
 /*
   CATALOGUE PUBLIC
 */
@@ -25,5 +26,13 @@ window.PUBLIC_AUDIO_CATALOG = [
     category: "Nassuha Shimaore",
     description: "Cours de Nassuha en Shimaore.",
     src: "Cours 01 Nassuha Shimaore.mp3"
+  },
+  {
+    id: "cours-01-nassuha-kiboushi",
+    title: "Cours 01 Nassuha Kiboushi",
+    teacher: "Oustadh Kaila",
+    category: "Nassuha Kiboushi",
+    description: "Cours de Nassuha en Kiboushi.",
+    src: "Cours 01 Nassuha Kiboushi.mp3"
   }
 ];
