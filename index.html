@@ -78,7 +78,22 @@
       <form id="audioForm">
         <label class="upload-zone" for="audioFile"><span class="upload-symbol">⇧</span><b id="fileLabel">Choisir un fichier audio</b><small>MP3, M4A, WAV, OGG ou autre format audio pris en charge</small><input type="file" id="audioFile" accept="audio/*" required></label>
         <label>Titre de l'audio<input id="audioTitle" type="text" placeholder="Ex. : Les conditions de la prière" required maxlength="120"></label>
-        <div class="form-row"><label>Enseignant<input id="audioTeacher" type="text" placeholder="Nom de l'enseignant" maxlength="80"></label><label>Catégorie<select id="audioCategory"><option>Cours</option><option>Rappels</option><option>Conférences</option><option>Questions / réponses</option><option>Coran</option><option>Autres</option></select></label></div>
+        <select id="audioCategory">
+  <option>Hadith Kiboushi</option>
+  <option>Hadith Shimaore</option>
+  <option>Tafsir Kiboushi</option>
+  <option>Tafsir Shimaore</option>
+  <option>Adhkar Kiboushi</option>
+  <option>Adhkar Shimaore</option>
+  <option>Fiqh Kiboushi</option>
+  <option>Fiqh Shimaore</option>
+  <option>Nassuha Kiboushi</option>
+  <option>Nassuha Shimaore</option>
+  <option>Adab Kiboushi</option>
+  <option>Adab Shimaore</option>
+  <option>Les 40 Hadith de Nawawi</option>
+  <option>Tajwid</option>
+</select>
         <label>Description (facultatif)<textarea id="audioDescription" rows="3" placeholder="Quelques mots sur cet audio…" maxlength="300"></textarea></label>
         <p class="storage-note">ⓘ Les fichiers ajoutés ici sont enregistrés dans le navigateur de cet appareil. Pour les rendre accessibles à tous les visiteurs, consulte le fichier LISEZ-MOI fourni avec l'application.</p>
         <button class="gold-btn submit-btn" type="submit">Ajouter à ma bibliothèque <span>→</span></button>
