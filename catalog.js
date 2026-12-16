@@ -10,18 +10,10 @@
 window.PUBLIC_AUDIO_CATALOG = [
   {
     id: "tafsir-al-fatiha-kiboushi",
-    title: "Mouqadima Sourate Al Fatiha",
+    title: "Mouqadima Sourate Al Fatiha Kiboushi",
     teacher: "Oustadh Kaila",
     category: "Tafsir",
     description: "Introduction à l'explication de la sourate Al-Fatiha.",
     src: "Mouqadima Sourate Al Fatiha Kiboushi.mp3"
-  }
-];
-
-];
-  {
-  }
-];
-  {
   }
 ];
