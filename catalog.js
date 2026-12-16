@@ -33,6 +33,6 @@ window.PUBLIC_AUDIO_CATALOG = [
     teacher: "Oustadh Kaila",
     category: "Nassuha Kiboushi",
     description: "Cours de Nassuha en Kiboushi.",
-    src: "Cours 01 Nassuha Kiboushi.mp3"
+    src: "Cours 01 Nassuha Kiboushi..mp3"
   }
 ];
