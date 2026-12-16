@@ -17,5 +17,13 @@ window.PUBLIC_AUDIO_CATALOG = [
     category: "Tafsir Shimaore",
     description: "Introduction à l'explication de la sourate Al-Fatiha en Shimaore.",
     src: "Mouqadima Sourate Al Fatiha Shimaore.mp3"
+  },
+  {
+    id: "cours-01-nassuha-shimaore",
+    title: "Cours 01 Nassuha Shimaore",
+    teacher: "Oustadh Kaila",
+    category: "Nassuha Shimaore",
+    description: "Cours de Nassuha en Shimaore.",
+    src: "Cours 01 Nassuha Shimaore.mp3"
   }
 ];
