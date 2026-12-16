@@ -1,10 +1,4 @@
 /*
-  CATALOGUE PUBLIC : ajoute ici les audios que tu souhaites rendre accessibles
-  à TOUS les visiteurs de l'application. Dépose les fichiers dans le dossier audio/.
-  Exemple : { id: 'audio-001', title: 'Titre', teacher: 'Enseignant', category: 'Cours',
-              description: 'Description', src: 'audio/mon-fichier.mp3' }
-
-/*
   CATALOGUE PUBLIC
 */
 window.PUBLIC_AUDIO_CATALOG = [
@@ -12,8 +6,16 @@ window.PUBLIC_AUDIO_CATALOG = [
     id: "tafsir-al-fatiha-kiboushi",
     title: "Mouqadima Sourate Al Fatiha Kiboushi",
     teacher: "Oustadh Kaila",
-    category: "Tafsir",
+    category: "Tafsir Kiboushi",
     description: "Introduction à l'explication de la sourate Al-Fatiha.",
     src: "Mouqadima Sourate Al Fatiha Kiboushi.mp3"
+  },
+  {
+    id: "mouqadima-al-fatiha-shimaore",
+    title: "Mouqadima Sourate Al Fatiha Shimaore",
+    teacher: "Oustadh Kaila",
+    category: "Tafsir Shimaore",
+    description: "Introduction à l'explication de la sourate Al-Fatiha en Shimaore.",
+    src: "Mouqadima Sourate Al Fatiha Shimaore.mp3"
   }
 ];
