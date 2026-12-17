@@ -47,6 +47,7 @@
       `${list.length} audio${list.length > 1 ? 's' : ''}`;
 
     $('emptyState').hidden = filtered.length > 0;
+
     $('audioGrid').innerHTML = filtered.map(x => `
       <article class="audio-card">
         <div class="card-top">
@@ -99,11 +100,6 @@
     ).join('');
 
     select.value = cats.includes(old) ? old : 'Toutes';
-
-    $('categoryChips').innerHTML = cats.map(c =>
-      `<button class="chip ${select.value === c ? 'selected' : ''}"
-        data-category="${esc(c)}">${esc(c)}</button>`
-    ).join('');
   }
 
   function renderFavorites() {
@@ -166,13 +162,6 @@
       const id = fav.dataset.fav;
       favorites.has(id) ? favorites.delete(id) : favorites.add(id);
       localStorage.setItem('afs-favorites', JSON.stringify([...favorites]));
-      render();
-      return;
-    }
-
-    const chip = e.target.closest('[data-category]');
-    if (chip) {
-      $('categoryFilter').value = chip.dataset.category;
       render();
     }
   });
