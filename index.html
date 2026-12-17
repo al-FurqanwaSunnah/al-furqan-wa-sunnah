@@ -41,13 +41,23 @@
         <p class="hero-desc">Retrouve ici les cours, rappels et conférences d'Al Furqan wa Sunnah.</p>
         <a class="gold-btn" href="#bibliotheque">Explorer les audios <span>→</span></a>
       </div>
-      <div class="hero-logo"><div class="logo-glow"></div><img src="logo.png" alt="Al Furqan wa Sunnah"></div>
-      <div class="hero-bottom"><span>ÉCOUTER · APPRENDRE · PROFITER</span><span class="gold-line"></span><span>AL FURQAN WA SUNNAH</span></div>
+      <div class="hero-logo">
+        <div class="logo-glow"></div>
+        <img src="logo.png" alt="Al Furqan wa Sunnah">
+      </div>
+      <div class="hero-bottom">
+        <span>ÉCOUTER · APPRENDRE · PROFITER</span>
+        <span class="gold-line"></span>
+        <span>AL FURQAN WA SUNNAH</span>
+      </div>
     </section>
 
     <section class="content-section" id="bibliotheque">
       <div class="section-heading">
-        <div><p class="eyebrow">À TON RYTHME</p><h2>La bibliothèque <em>audio</em></h2></div>
+        <div>
+          <p class="eyebrow">À TON RYTHME</p>
+          <h2>La bibliothèque <em>audio</em></h2>
+        </div>
         <span class="audio-total" id="audioTotal">0 audio</span>
       </div>
 
@@ -56,12 +66,18 @@
           <span>⌕</span>
           <input id="searchInput" type="search" placeholder="Rechercher un titre, un enseignant…" aria-label="Rechercher">
         </label>
-        <select id="categoryFilter" aria-label="Filtrer par catégorie">
+        <select id="categoryFilter" aria-label="Filtrer par catégorie" hidden>
           <option value="Toutes">Toutes les catégories</option>
         </select>
       </div>
 
-      <div class="category-grid" id="categoryGrid"></div>
+      <div class="category-launch">
+        <button class="category-launch-btn" id="openCategories" type="button">
+          ♫ Catégories
+        </button>
+      </div>
+
+      <div class="category-grid" id="categoryGrid" hidden></div>
 
       <div class="audio-list-heading" id="audioListHeading" hidden></div>
 
@@ -71,7 +87,7 @@
 
       <div class="audio-grid" id="audioGrid"></div>
 
-      <div class="empty-state" id="emptyState">
+      <div class="empty-state" id="emptyState" hidden>
         <div class="empty-icon">♫</div>
         <h3>Ta bibliothèque commence ici</h3>
         <p>Aucun audio ne correspond à ta recherche.</p>
@@ -80,7 +96,10 @@
 
     <section class="content-section favorites-section" id="favoris">
       <div class="section-heading">
-        <div><p class="eyebrow">À RETROUVER FACILEMENT</p><h2>Mes <em>favoris</em></h2></div>
+        <div>
+          <p class="eyebrow">À RETROUVER FACILEMENT</p>
+          <h2>Mes <em>favoris</em></h2>
+        </div>
       </div>
       <div id="favoritesList" class="favorites-list">
         <p class="muted">Tes audios favoris apparaîtront ici.</p>
@@ -90,14 +109,20 @@
 
   <footer>
     <img src="logo.png" alt="">
-    <div><b>AL FURQAN WA SUNNAH</b><small>Bibliothèque audio</small></div>
+    <div>
+      <b>AL FURQAN WA SUNNAH</b>
+      <small>Bibliothèque audio</small>
+    </div>
     <span>© <span id="year"></span> — Tous droits réservés</span>
   </footer>
 
   <section class="player" id="player" aria-label="Lecteur audio" hidden>
     <div class="player-info">
       <div class="player-art">♫</div>
-      <div><b id="playerTitle">Aucun audio</b><small id="playerTeacher">—</small></div>
+      <div>
+        <b id="playerTitle">Aucun audio</b>
+        <small id="playerTeacher">—</small>
+      </div>
     </div>
     <div class="player-controls">
       <div class="control-buttons">
