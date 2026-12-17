@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const audio = $('audioElement');
   let currentId = null;
+  let selectedCategory = null;
 
   const favorites = new Set(
     JSON.parse(localStorage.getItem('afs-favorites') || '[]')
@@ -32,23 +33,91 @@
     }[c]));
   }
 
+  function getCategories() {
+    return [
+      'Hadith Kiboushi',
+      'Hadith Shimaore',
+      'Tafsir Kiboushi',
+      'Tafsir Shimaore',
+      'Adhkar Kiboushi',
+      'Adhkar Shimaore',
+      'Fiqh Kiboushi',
+      'Fiqh Shimaore',
+      'Nassuha Kiboushi',
+      'Nassuha Shimaore',
+      'Adab Kiboushi',
+      'Adab Shimaore',
+      'Les 40 Hadith de Nawawi',
+      'Tajwid'
+    ];
+  }
+
   function render() {
     const list = allRecords();
     const q = $('searchInput').value.trim().toLowerCase();
-    const cat = $('categoryFilter').value;
-
-    const filtered = list.filter(x =>
-      (cat === 'Toutes' || x.category === cat) &&
-      (!q || `${x.title} ${x.teacher || ''} ${x.description || ''}`
-        .toLowerCase().includes(q))
-    );
 
     $('audioTotal').textContent =
       `${list.length} audio${list.length > 1 ? 's' : ''}`;
 
+    renderCategories();
+    renderAudioList(list, q);
+    renderFavorites();
+    $('favCount').textContent = favorites.size;
+  }
+
+  function renderCategories() {
+    const cats = getCategories();
+    const grid = $('categoryGrid');
+
+    grid.innerHTML = `
+      <button class="category-card" data-category="Toutes">
+        <span class="category-symbol">♫</span>
+        <span class="category-name">Toutes les catégories</span>
+        <span class="category-arrow">→</span>
+      </button>
+      ${cats.map((cat, i) => `
+        <button class="category-card" data-category="${esc(cat)}">
+          <span class="category-symbol">${['◈','♫','✧','◉'][i % 4]}</span>
+          <span class="category-name">${esc(cat)}</span>
+          <span class="category-arrow">→</span>
+        </button>
+      `).join('')}
+    `;
+
+    grid.hidden = selectedCategory !== null;
+  }
+
+  function renderAudioList(list, q) {
+    const grid = $('audioGrid');
+    const heading = $('audioListHeading');
+    const back = $('backToCategories');
+
+    if (!selectedCategory) {
+      grid.innerHTML = '';
+      $('emptyState').hidden = true;
+      if (heading) heading.hidden = true;
+      if (back) back.hidden = true;
+      return;
+    }
+
+    const filtered = list.filter(x =>
+      (selectedCategory === 'Toutes' || x.category === selectedCategory) &&
+      (!q || `${x.title} ${x.teacher || ''} ${x.description || ''}`
+        .toLowerCase().includes(q))
+    );
+
+    if (heading) {
+      heading.hidden = false;
+      heading.textContent = selectedCategory === 'Toutes'
+        ? 'Tous les audios'
+        : selectedCategory;
+    }
+
+    if (back) back.hidden = false;
+
     $('emptyState').hidden = filtered.length > 0;
 
-    $('audioGrid').innerHTML = filtered.map(x => `
+    grid.innerHTML = filtered.map(x => `
       <article class="audio-card">
         <div class="card-top">
           <div class="audio-icon">♫</div>
@@ -67,39 +136,6 @@
         </div>
       </article>
     `).join('');
-
-    renderCategories();
-    renderFavorites();
-    $('favCount').textContent = favorites.size;
-  }
-
-  function renderCategories() {
-    const cats = [
-      'Toutes',
-      'Hadith Kiboushi',
-      'Hadith Shimaore',
-      'Tafsir Kiboushi',
-      'Tafsir Shimaore',
-      'Adhkar Kiboushi',
-      'Adhkar Shimaore',
-      'Fiqh Kiboushi',
-      'Fiqh Shimaore',
-      'Nassuha Kiboushi',
-      'Nassuha Shimaore',
-      'Adab Kiboushi',
-      'Adab Shimaore',
-      'Les 40 Hadith de Nawawi',
-      'Tajwid'
-    ];
-
-    const select = $('categoryFilter');
-    const old = select.value;
-
-    select.innerHTML = cats.map(c =>
-      `<option value="${esc(c)}">${c === 'Toutes' ? 'Toutes les catégories' : esc(c)}</option>`
-    ).join('');
-
-    select.value = cats.includes(old) ? old : 'Toutes';
   }
 
   function renderFavorites() {
@@ -124,7 +160,6 @@
 
     currentId = id;
 
-    // Suivi des écoutes dans Google Analytics
     if (typeof gtag === 'function') {
       gtag('event', 'audio_play', {
         audio_title: item.title,
@@ -151,6 +186,22 @@
   }
 
   document.addEventListener('click', e => {
+    const category = e.target.closest('[data-category]');
+    if (category) {
+      selectedCategory = category.dataset.category;
+      $('searchInput').value = '';
+      render();
+      return;
+    }
+
+    const back = e.target.closest('#backToCategories');
+    if (back) {
+      selectedCategory = null;
+      $('searchInput').value = '';
+      render();
+      return;
+    }
+
     const play = e.target.closest('[data-play]');
     if (play) {
       playById(play.dataset.play);
@@ -167,7 +218,8 @@
   });
 
   $('searchInput').addEventListener('input', render);
-  $('categoryFilter').addEventListener('change', render);
+
+  $('categoryFilter').hidden = true;
 
   document.querySelectorAll('.nav-link').forEach(a => {
     a.addEventListener('click', () => $('mainNav').classList.remove('open'));
