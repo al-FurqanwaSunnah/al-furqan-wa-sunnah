@@ -37,19 +37,16 @@
     const q = $('searchInput').value.trim().toLowerCase();
     const cat = $('categoryFilter').value;
 
-    const filtered = cat
-      ? list.filter(x =>
-          x.category === cat &&
-          (!q || `${x.title} ${x.teacher || ''} ${x.description || ''}`
-            .toLowerCase().includes(q))
-        )
-      : [];
+    const filtered = list.filter(x =>
+      (cat === 'Toutes' || x.category === cat) &&
+      (!q || `${x.title} ${x.teacher || ''} ${x.description || ''}`
+        .toLowerCase().includes(q))
+    );
 
-    $('audioTotal').textContent = cat
-      ? `${filtered.length} audio${filtered.length > 1 ? 's' : ''}`
-      : 'Choisis une catégorie';
+    $('audioTotal').textContent =
+      `${list.length} audio${list.length > 1 ? 's' : ''}`;
 
-    $('emptyState').hidden = !cat || filtered.length > 0;
+    $('emptyState').hidden = filtered.length > 0;
 
     $('audioGrid').innerHTML = filtered.map(x => `
       <article class="audio-card">
@@ -78,6 +75,7 @@
 
   function renderCategories() {
     const cats = [
+      'Toutes',
       'Hadith Kiboushi',
       'Hadith Shimaore',
       'Tafsir Kiboushi',
@@ -97,13 +95,11 @@
     const select = $('categoryFilter');
     const old = select.value;
 
-    select.innerHTML =
-      '<option value="">Choisir une catégorie</option>' +
-      cats.map(c =>
-        `<option value="${esc(c)}">${esc(c)}</option>`
-      ).join('');
+    select.innerHTML = cats.map(c =>
+      `<option value="${esc(c)}">${c === 'Toutes' ? 'Toutes les catégories' : esc(c)}</option>`
+    ).join('');
 
-    select.value = cats.includes(old) ? old : '';
+    select.value = cats.includes(old) ? old : 'Toutes';
   }
 
   function renderFavorites() {
@@ -128,6 +124,7 @@
 
     currentId = id;
 
+    // Suivi des écoutes dans Google Analytics
     if (typeof gtag === 'function') {
       gtag('event', 'audio_play', {
         audio_title: item.title,
