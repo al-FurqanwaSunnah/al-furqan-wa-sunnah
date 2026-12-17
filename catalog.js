@@ -34,5 +34,13 @@ window.PUBLIC_AUDIO_CATALOG = [
     category: "Nassuha Kiboushi",
     description: "Cours de Nassuha en Kiboushi.",
     src: "Cours 01 Nassuha Kiboushi..mp3"
+  },
+  {
+    id: "introduction-les-40-hadith",
+    title: "INTRODUCTION LES 40 HADITH.",
+    teacher: "Oustadh Kaila",
+    category: "Les 40 Hadith de Nawawi",
+    description: "Introduction aux 40 Hadith.",
+    src: "INTRODUCTION LES 40 HADITH..mp3"
   }
 ];
