@@ -2,8 +2,10 @@
 (() => {
   const $ = id => document.getElementById(id);
   const audio = $('audioElement');
+
   let currentId = null;
   let selectedCategory = null;
+  let showCategories = false;
 
   const favorites = new Set(
     JSON.parse(localStorage.getItem('afs-favorites') || '[]')
@@ -60,14 +62,33 @@
       `${list.length} audio${list.length > 1 ? 's' : ''}`;
 
     renderCategories();
-    renderAudioList(list, q);
+
+    if (q) {
+      renderAudioList(
+        list.filter(x =>
+          `${x.title} ${x.teacher || ''} ${x.description || ''} ${x.category || ''}`
+            .toLowerCase().includes(q)
+        ),
+        'Résultats de recherche'
+      );
+    } else if (selectedCategory) {
+      renderAudioList(
+        list.filter(x =>
+          selectedCategory === 'Toutes' || x.category === selectedCategory
+        ),
+        selectedCategory === 'Toutes' ? 'Tous les audios' : selectedCategory
+      );
+    } else {
+      hideAudioList();
+    }
+
     renderFavorites();
     $('favCount').textContent = favorites.size;
   }
 
   function renderCategories() {
-    const cats = getCategories();
     const grid = $('categoryGrid');
+    const launch = $('openCategories');
 
     grid.innerHTML = `
       <button class="category-card" data-category="Toutes">
@@ -75,7 +96,7 @@
         <span class="category-name">Toutes les catégories</span>
         <span class="category-arrow">→</span>
       </button>
-      ${cats.map((cat, i) => `
+      ${getCategories().map((cat, i) => `
         <button class="category-card" data-category="${esc(cat)}">
           <span class="category-symbol">${['◈','♫','✧','◉'][i % 4]}</span>
           <span class="category-name">${esc(cat)}</span>
@@ -84,40 +105,32 @@
       `).join('')}
     `;
 
-    grid.hidden = selectedCategory !== null;
+    grid.hidden = !showCategories || !!$('searchInput').value.trim();
+    launch.hidden = showCategories || !!$('searchInput').value.trim();
   }
 
-  function renderAudioList(list, q) {
+  function hideAudioList() {
+    $('audioGrid').innerHTML = '';
+    $('audioListHeading').hidden = true;
+    $('backToCategories').hidden = true;
+    $('emptyState').hidden = true;
+  }
+
+  function renderAudioList(list, headingText) {
+    $('categoryGrid').hidden = true;
+    $('openCategories').hidden = true;
+
     const grid = $('audioGrid');
     const heading = $('audioListHeading');
     const back = $('backToCategories');
 
-    if (!selectedCategory) {
-      grid.innerHTML = '';
-      $('emptyState').hidden = true;
-      if (heading) heading.hidden = true;
-      if (back) back.hidden = true;
-      return;
-    }
+    heading.hidden = false;
+    heading.textContent = headingText;
+    back.hidden = false;
 
-    const filtered = list.filter(x =>
-      (selectedCategory === 'Toutes' || x.category === selectedCategory) &&
-      (!q || `${x.title} ${x.teacher || ''} ${x.description || ''}`
-        .toLowerCase().includes(q))
-    );
+    $('emptyState').hidden = list.length > 0;
 
-    if (heading) {
-      heading.hidden = false;
-      heading.textContent = selectedCategory === 'Toutes'
-        ? 'Tous les audios'
-        : selectedCategory;
-    }
-
-    if (back) back.hidden = false;
-
-    $('emptyState').hidden = filtered.length > 0;
-
-    grid.innerHTML = filtered.map(x => `
+    grid.innerHTML = list.map(x => `
       <article class="audio-card">
         <div class="card-top">
           <div class="audio-icon">♫</div>
@@ -185,6 +198,11 @@
       audio.paused ? 'EN PAUSE' : 'EN COURS D’ÉCOUTE';
   }
 
+  $('openCategories').addEventListener('click', () => {
+    showCategories = true;
+    render();
+  });
+
   document.addEventListener('click', e => {
     const category = e.target.closest('[data-category]');
     if (category) {
@@ -194,10 +212,10 @@
       return;
     }
 
-    const back = e.target.closest('#backToCategories');
-    if (back) {
+    if (e.target.closest('#backToCategories')) {
       selectedCategory = null;
       $('searchInput').value = '';
+      showCategories = true;
       render();
       return;
     }
