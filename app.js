@@ -127,6 +127,17 @@
     if (!item) return;
 
     currentId = id;
+
+    // Suivi des écoutes dans Google Analytics
+    if (typeof gtag === 'function') {
+      gtag('event', 'audio_play', {
+        audio_title: item.title,
+        audio_id: item.id,
+        audio_category: item.category || 'Autres',
+        audio_teacher: item.teacher || 'Inconnu'
+      });
+    }
+
     audio.src = item.src;
     $('playerTitle').textContent = item.title;
     $('playerTeacher').textContent = item.teacher || 'Al Furqan wa Sunnah';
