@@ -16,16 +16,23 @@
   <meta name="theme-color" content="#090909">
   <meta name="description" content="Al Furqan wa Sunnah — bibliothèque audio. Cours, rappels et conférences.">
   <title>Al Furqan wa Sunnah — Audio</title>
+
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+
   <header class="topbar">
     <a class="brand" href="#accueil" aria-label="Accueil Al Furqan wa Sunnah">
       <img src="logo.png" alt="Logo Al Furqan wa Sunnah">
-      <span><b>AL FURQAN</b><small>WA SUNNAH</small></span>
+      <span>
+        <b>AL FURQAN</b>
+        <small>WA SUNNAH</small>
+      </span>
     </a>
+
     <nav id="mainNav">
       <a href="#accueil" class="nav-link active">Accueil</a>
       <a href="#bibliotheque" class="nav-link">Bibliothèque</a>
@@ -34,17 +41,24 @@
   </header>
 
   <main>
+
     <section class="hero" id="accueil">
       <div class="hero-copy">
         <p class="eyebrow">BIBLIOTHÈQUE AUDIO</p>
         <h1>La science bénéfique,<br><em>à portée d'écoute.</em></h1>
-        <p class="hero-desc">Retrouve ici les cours, rappels et conférences d'Al Furqan wa Sunnah.</p>
-        <a class="gold-btn" href="#bibliotheque">Explorer les audios <span>→</span></a>
+        <p class="hero-desc">
+          Retrouve ici les cours, rappels et conférences d'Al Furqan wa Sunnah.
+        </p>
+        <a class="gold-btn" href="#bibliotheque">
+          Explorer les audios <span>→</span>
+        </a>
       </div>
+
       <div class="hero-logo">
         <div class="logo-glow"></div>
         <img src="logo.png" alt="Al Furqan wa Sunnah">
       </div>
+
       <div class="hero-bottom">
         <span>ÉCOUTER · APPRENDRE · PROFITER</span>
         <span class="gold-line"></span>
@@ -53,6 +67,7 @@
     </section>
 
     <section class="content-section" id="bibliotheque">
+
       <div class="section-heading">
         <div>
           <p class="eyebrow">À TON RYTHME</p>
@@ -62,36 +77,51 @@
       </div>
 
       <div class="tools-row">
+
         <label class="search-box">
           <span>⌕</span>
-          <input id="searchInput" type="search" placeholder="Rechercher un titre, un enseignant…" aria-label="Rechercher">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Rechercher un titre, un enseignant…"
+            aria-label="Rechercher"
+          >
         </label>
-        <select id="categoryFilter" aria-label="Filtrer par catégorie" hidden>
-          <option value="Toutes">Toutes les catégories</option>
-        </select>
-      </div>
 
-      <div class="category-launch">
-        <button class="category-launch-btn" id="openCategories" type="button">
-          ♫ Catégories
+        <div class="category-dropdown">
+          <button
+            class="category-launch-btn"
+            id="openCategories"
+            type="button"
+            aria-expanded="false"
+          >
+            ☰ &nbsp; Catégories <span>⌄</span>
+          </button>
+
+          <div class="category-grid" id="categoryGrid" hidden></div>
+        </div>
+
+        <button
+          class="back-to-categories"
+          id="backToCategories"
+          type="button"
+          hidden
+        >
+          ← Retour
         </button>
-      </div>
 
-      <div class="category-grid" id="categoryGrid" hidden></div>
+      </div>
 
       <div class="audio-list-heading" id="audioListHeading" hidden></div>
-
-      <button class="back-to-categories" id="backToCategories" type="button" hidden>
-        ← Retour aux catégories
-      </button>
 
       <div class="audio-grid" id="audioGrid"></div>
 
       <div class="empty-state" id="emptyState" hidden>
         <div class="empty-icon">♫</div>
-        <h3>Ta bibliothèque commence ici</h3>
-        <p>Aucun audio ne correspond à ta recherche.</p>
+        <h3>Aucun audio disponible</h3>
+        <p>Aucun audio ne correspond à ta recherche ou à cette catégorie.</p>
       </div>
+
     </section>
 
     <section class="content-section favorites-section" id="favoris">
@@ -101,10 +131,12 @@
           <h2>Mes <em>favoris</em></h2>
         </div>
       </div>
+
       <div id="favoritesList" class="favorites-list">
         <p class="muted">Tes audios favoris apparaîtront ici.</p>
       </div>
     </section>
+
   </main>
 
   <footer>
@@ -117,6 +149,7 @@
   </footer>
 
   <section class="player" id="player" aria-label="Lecteur audio" hidden>
+
     <div class="player-info">
       <div class="player-art">♫</div>
       <div>
@@ -124,26 +157,31 @@
         <small id="playerTeacher">—</small>
       </div>
     </div>
+
     <div class="player-controls">
       <div class="control-buttons">
         <button id="backBtn" title="Reculer de 15 secondes">↶ 15</button>
         <button class="play-btn" id="playBtn" title="Lecture / pause">▶</button>
         <button id="forwardBtn" title="Avancer de 15 secondes">15 ↷</button>
       </div>
+
       <div class="timeline">
         <span id="currentTime">0:00</span>
         <input type="range" id="seekBar" min="0" max="100" value="0">
         <span id="duration">0:00</span>
       </div>
     </div>
+
     <div class="player-extra">
       <span id="playingLabel">EN COURS D'ÉCOUTE</span>
       <button id="closePlayer" title="Fermer le lecteur">✕</button>
     </div>
+
     <audio id="audioElement" preload="metadata"></audio>
   </section>
 
   <script src="catalog.js"></script>
   <script src="app.js"></script>
+
 </body>
 </html>
