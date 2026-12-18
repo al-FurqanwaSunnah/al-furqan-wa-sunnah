@@ -52,11 +52,11 @@ window.PUBLIC_AUDIO_CATALOG = [
     src: "LES 40 HADITH N°01.mp3"
   },
   {
-    id: "les-40-hadith-02-1-3",
+    id: "les-40-hadith-02-p1",
     title: "LES 40 HADITH N°02 1/3",
     teacher: "Oustadh Kaila",
     category: "Les 40 Hadith de Nawawi",
     description: "Deuxième hadith de la série des 40 Hadith.",
-    src: "LES 40 HADITH N°02 1:3.mp3"
+    src: "LES 40 HADITH N°02 P1.mp3"
   }
 ];
