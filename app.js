@@ -89,11 +89,6 @@
     const query = $('searchInput').value.trim();
 
     grid.innerHTML = `
-      <button class="category-option" data-category="Toutes">
-        Toutes les catégories
-        <span>›</span>
-      </button>
-
       ${getCategories().map(cat => `
         <button class="category-option" data-category="${esc(cat)}">
           ${esc(cat)}
@@ -236,9 +231,7 @@
     const category = e.target.closest('[data-category]');
 
     if (category) {
-      const value = category.dataset.category;
-
-      selectedCategory = value === 'Toutes' ? 'Toutes' : value;
+      selectedCategory = category.dataset.category;
       menuOpen = false;
 
       $('searchInput').value = '';
@@ -247,7 +240,7 @@
       return;
     }
 
-    // RETOUR À L'ÉTAT INITIAL, MENU FERMÉ
+    // RETOUR À L'ÉTAT INITIAL
 
     if (e.target.closest('#backToCategories')) {
       selectedCategory = null;
