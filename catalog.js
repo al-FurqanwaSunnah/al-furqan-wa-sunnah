@@ -42,5 +42,13 @@ window.PUBLIC_AUDIO_CATALOG = [
     category: "Les 40 Hadith de Nawawi",
     description: "Introduction aux 40 Hadith.",
     src: "INTRODUCTION LES 40 HADITH..mp3"
+  },
+  {
+    id: "les-40-hadith-01",
+    title: "LES 40 HADITH N°01",
+    teacher: "Oustadh Kaila",
+    category: "Les 40 Hadith de Nawawi",
+    description: "Premier hadith de la série des 40 Hadith.",
+    src: "LES 40 HADITH N°01.mp3"
   }
 ];
